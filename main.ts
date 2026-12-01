@@ -32,6 +32,14 @@ try {
 
 const line = raw.trim();
 
+// The shipped file must be exactly one line plus its trailing newline:
+// extra blank lines would mean the entry on disk differs from the entry
+// the gate measured.
+const rawLines = raw.split("\n");
+if (rawLines.length > 2 || (rawLines.length === 2 && rawLines[1] !== "")) {
+  fail(`${SOURCE_FILE} must hold exactly one line plus a trailing newline.`);
+}
+
 // The gate counts characters; use Unicode code points like the scorer.
 const length = [...line].length;
 
